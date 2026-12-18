@@ -1,0 +1,135 @@
+{
+  "services": [
+    {
+      "name": "Azure Virtual Desktop Web Client (US Gov)",
+      "category": "Virtual Desktop",
+      "url": "https://client.wvd.azure.us/",
+      "auth_methods": [
+        "CAC"
+      ],
+      "status": "Partial",
+      "browsers_tested": [
+        "Not yet verified"
+      ],
+      "approved_setup": "Known limitation documented in the EITaaS guide in this repo (../EITaaS-VDI-Debian-Ubuntu-CAC/README.md): the browser web client is fine for sign-in and downloading the workspace profile, but it cannot redirect a smart card into the session, so CAC sites inside the VDI will not work through the browser. That guide documents the Linux route that does redirect the CAC (FreeRDP 3.x SDL client + eitaas-vdi launcher + native Chrome). No fresh matrix test; report your browser and result via PR.",
+      "last_verified": "Unverified"
+    },
+    {
+      "name": "DoD SAFE",
+      "category": "File Transfer",
+      "url": "https://safe.apps.mil/",
+      "auth_methods": [
+        "CAC"
+      ],
+      "status": "Needs Verification",
+      "browsers_tested": [
+        "Not yet verified"
+      ],
+      "approved_setup": "Not yet tested for this matrix. Start with the DoD root CA and OpenSC PKCS#11 (opensc-pkcs11.so) setup in ../LinuxDoDCACSetup.md (Firefox) or ../BraveDoDCACSetup.md (Brave). Report your browser, distro and result via PR.",
+      "last_verified": "Unverified"
+    },
+    {
+      "name": "DTS (Defense Travel System)",
+      "category": "Travel & Pay",
+      "url": "https://dtsproweb.defensetravel.osd.mil/dts-app/pubsite/all/view/",
+      "auth_methods": [
+        "CAC"
+      ],
+      "status": "Needs Verification",
+      "browsers_tested": [
+        "Not yet verified"
+      ],
+      "approved_setup": "Not yet tested for this matrix. The site presents a DoD PKI server certificate, so start with the DoD root CA and OpenSC PKCS#11 (opensc-pkcs11.so) setup in ../LinuxDoDCACSetup.md (Firefox) or ../BraveDoDCACSetup.md (Brave). Report your browser, distro and result via PR.",
+      "last_verified": "Unverified"
+    },
+    {
+      "name": "ID Card Office Online (IDCO)",
+      "category": "Benefits & ID",
+      "url": "https://idco.dmdc.osd.mil/idco/",
+      "auth_methods": [
+        "CAC",
+        "Username/Password"
+      ],
+      "status": "Needs Verification",
+      "browsers_tested": [
+        "Not yet verified"
+      ],
+      "approved_setup": "Not yet tested for this matrix. DMDC has moved milConnect and IDCO sign-in to myAuth (CAC or username/password plus MFA). For CAC sign-in, start with the DoD root CA and OpenSC PKCS#11 (opensc-pkcs11.so) setup in ../LinuxDoDCACSetup.md (Firefox) or ../BraveDoDCACSetup.md (Brave). Report your browser, distro and result via PR.",
+      "last_verified": "Unverified"
+    },
+    {
+      "name": "Microsoft 365 GCC High (Web)",
+      "category": "Collaboration & Office",
+      "url": "https://portal.office365.us/",
+      "auth_methods": [
+        "CAC",
+        "Username/Password"
+      ],
+      "status": "Needs Verification",
+      "browsers_tested": [
+        "Not yet verified"
+      ],
+      "approved_setup": "Not yet tested for this matrix. For CAC sign-in, start with the DoD root CA and OpenSC PKCS#11 (opensc-pkcs11.so) setup in ../LinuxDoDCACSetup.md (Firefox) or ../BraveDoDCACSetup.md (Brave). If your organization enforces a device-compliance or Conditional Access requirement, report that limitation as-is; do not work around it. Report your browser, distro and result via PR.",
+      "last_verified": "Unverified"
+    },
+    {
+      "name": "Microsoft Teams GCC High (Web)",
+      "category": "Collaboration & Office",
+      "url": "https://dod.teams.microsoft.us/",
+      "auth_methods": [
+        "CAC",
+        "Username/Password"
+      ],
+      "status": "Needs Verification",
+      "browsers_tested": [
+        "Not yet verified"
+      ],
+      "approved_setup": "Not yet tested for this matrix. For CAC sign-in, start with the DoD root CA and OpenSC PKCS#11 (opensc-pkcs11.so) setup in ../LinuxDoDCACSetup.md (Firefox) or ../BraveDoDCACSetup.md (Brave). If your organization enforces a device-compliance or Conditional Access requirement, report that limitation as-is; do not work around it. Report your browser, distro and result via PR.",
+      "last_verified": "Unverified"
+    },
+    {
+      "name": "milConnect",
+      "category": "Benefits & ID",
+      "url": "https://milconnect.dmdc.osd.mil/",
+      "auth_methods": [
+        "CAC",
+        "Username/Password"
+      ],
+      "status": "Needs Verification",
+      "browsers_tested": [
+        "Not yet verified"
+      ],
+      "approved_setup": "Not yet tested for this matrix. Listed as a CAC test site in ../LinuxDoDCACSetup.md. DMDC has moved milConnect sign-in to myAuth (CAC or username/password plus MFA). Start with the DoD root CA and OpenSC PKCS#11 (opensc-pkcs11.so) setup in ../LinuxDoDCACSetup.md (Firefox) or ../BraveDoDCACSetup.md (Brave). Report your browser, distro and result via PR.",
+      "last_verified": "Unverified"
+    },
+    {
+      "name": "MyPay (DFAS)",
+      "category": "Travel & Pay",
+      "url": "https://mypay.dfas.mil/",
+      "auth_methods": [
+        "Username/Password"
+      ],
+      "status": "Needs Verification",
+      "browsers_tested": [
+        "Not yet verified"
+      ],
+      "approved_setup": "Not yet tested for this matrix. If you sign in with a CAC, start with the DoD root CA and OpenSC PKCS#11 (opensc-pkcs11.so) setup in ../LinuxDoDCACSetup.md (Firefox) or ../BraveDoDCACSetup.md (Brave). Report your browser, distro and result via PR.",
+      "last_verified": "Unverified"
+    },
+    {
+      "name": "VA.gov",
+      "category": "Benefits & ID",
+      "url": "https://www.va.gov/",
+      "auth_methods": [
+        "Login.gov",
+        "ID.me"
+      ],
+      "status": "Needs Verification",
+      "browsers_tested": [
+        "Not yet verified"
+      ],
+      "approved_setup": "Not yet tested for this matrix. Sign-in uses Login.gov or ID.me rather than a CAC, so no DoD certificate setup is normally needed. Report your browser, distro and result via PR.",
+      "last_verified": "Unverified"
+    }
+  ]
+}
